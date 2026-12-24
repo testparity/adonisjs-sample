@@ -10,13 +10,13 @@ This repository is an end-to-end Parity demo for AdonisJS 7. It runs the real Ja
 
 ## What this sample proves
 
-`user_presenter.ts` looks healthy at 84% when every test is combined. Its belonging spec covers only 44%; the rest comes from `audit_summary.spec.ts`. That distinction is invisible in a conventional aggregate report.
+`user_presenter.ts` looks healthy at 77.78% when every test is combined. Its belonging spec covers only 48.15%; the rest comes from `audit_summary.spec.ts`. That distinction is invisible in a conventional aggregate report.
 
 | Source file | Belonging test | All tests | Belonging test | Attribution |
 | --- | --- | ---: | ---: | ---: |
-| `app/services/user_presenter.ts` | `tests/unit/services/user_presenter.spec.ts` | 84% | 44% | `2|1` |
+| `app/services/user_presenter.ts` | `tests/unit/services/user_presenter.spec.ts` | 77.78% | 48.15% | `2|1` |
 | `app/services/audit_summary.ts` | `tests/unit/services/audit_summary.spec.ts` | 100% | 100% | `1|0` |
-| Project total | - | 85.19% | - | - |
+| Project total | - | 80.65% | - | - |
 
 `coverage-attribution` uses `total covering tests|non-matching covering tests`. The `2|1` result proves that one additional spec contributes coverage to `user_presenter.ts`.
 
@@ -47,10 +47,10 @@ To inspect the same generated reports without rerunning Japa:
 parity check --config=parity.yaml --format=json
 ```
 
-The expected result is `passed = true`, `global_coverage = 85.19`, and the file-level values shown above. No coverage fixture is committed.
+The expected result is `passed = true`, `global_coverage = 80.65`, and the file-level values shown above. No coverage fixture is committed.
 
 ## CI
 
-GitHub Actions installs locked npm dependencies, runs the complete AdonisJS suite, installs public `testparity/parity:^1.2`, and executes `parity test`. The generated `.parity/per-test` directory and JSON result are uploaded as the `parity-per-test-evidence` artifact for 14 days. No private token is required.
+GitHub Actions installs locked npm dependencies, runs the complete AdonisJS suite, and runs the [TestParity action](https://github.com/testparity/actions), which downloads the checksum-verified CLI and executes `parity test`. The generated `.parity/per-test` directory and JSON result are uploaded as the `parity-per-test-evidence` artifact for 14 days. No private token is required.
 
 [![advertisement](https://ads.servead.net/i/c94c5bd2-a811-44a1-b072-870883c39191.svg)](https://ads.servead.net/c/c94c5bd2-a811-44a1-b072-870883c39191)
